@@ -1,0 +1,52 @@
+-------------------------------------------------------------------------------------------------------
+#Add package in Api Layer
+
+    -- Microsoft.AspNetCore.OpenApi
+    -- Swashbuckle.AspNetCore
+
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.0" />
+
+-------------------------------------------------------------------------------------------------------
+#Add package in Domain Layer
+
+    -- Microsoft.EntityFrameworkCore
+
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+
+-------------------------------------------------------------------------------------------------------
+#Add package in Infrastructure Layer
+
+    -- Microsoft.EntityFrameworkCore
+    -- Microsoft.EntityFrameworkCore.Design
+    -- Microsoft.EntityFrameworkCore.SqlServer
+    -- Microsoft.EntityFrameworkCore.Tools
+
+
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+    
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    
+   <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+   
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+-------------------------------------------------------------------------------------------------------    
+
+#Open in Terminal by click on Infrastructure Leyer and run below  command
+
+      cd MyProject.Infrastructure
+
+   # Run scaffold command
+
+dotnet ef dbcontext scaffold "Server=AP\SQL25_PARKOO;Database=Education;User ID=sa;Password=Asghar707070;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --context-dir DAL/Education --context EducationDbContext --output-dir ../Controling.Core/Entities/Education --namespace Controling.Core.Entities.Education --context-namespace Controling.Infrastructure.DAL.Education --force --no-onconfiguring
+
+-------------------------------------------------------------------------------------------------------
+dotnet ef migrations add MigrationName --output-dir Data/Migrations
+dotnet ef database update

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Core/">
+    <File Path="Info.txt" />
+    <Project Path="Ap.Common/Ap.Common.csproj" />
+    <Project Path="Ap.Domain/Ap.Domain.csproj" />
+    <Project Path="Ap.Infrastructure/Ap.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/UI/">
+    <Project Path="Ap.Api/Ap.Api.csproj" Id="37d9e3c3-8505-45d1-9687-15d82f6f7195" />
+  </Folder>
+</Solution>
