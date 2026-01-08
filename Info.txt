@@ -21,6 +21,8 @@
     -- Microsoft.EntityFrameworkCore.Design
     -- Microsoft.EntityFrameworkCore.SqlServer
     -- Microsoft.EntityFrameworkCore.Tools
+    -- Microsoft.Extensions.Configuration
+    -- Microsoft.Extensions.DependencyInjection
 
 
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
@@ -45,7 +47,7 @@
 
    # Run scaffold command
 
-dotnet ef dbcontext scaffold "Server=AP\SQL25_PARKOO;Database=Education;User ID=sa;Password=Asghar707070;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --context-dir DAL/Education --context EducationDbContext --output-dir ../Controling.Core/Entities/Education --namespace Controling.Core.Entities.Education --context-namespace Controling.Infrastructure.DAL.Education --force --no-onconfiguring
+dotnet ef dbcontext scaffold "Server=AP\SQL25_PARKOO;Database=Education;User ID=sa;Password=Asghar707070;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --context-dir DAL/Education --context ApplicationDbContext --output-dir ../Controling.Core/Entities/Education --namespace Controling.Core.Entities.Education --context-namespace Controling.Infrastructure.DAL.Education --force --no-onconfiguring
 
 -------------------------------------------------------------------------------------------------------
 dotnet ef migrations add MigrationName --output-dir Data/Migrations

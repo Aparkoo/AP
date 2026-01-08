@@ -1,9 +1,9 @@
-﻿using Ap.Domain.Entities;
+﻿using Ap.Domain.Entities.Education;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 
-namespace MyProject.Infrastructure.Configurations
+namespace Ap.Infrastructure.Configurations.Education
 {
     public class ProductConfiguration : IEntityTypeConfiguration<Product>
     {

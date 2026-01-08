@@ -1,13 +1,14 @@
-﻿using Ap.Domain.Entities;
-using Ap.Domain.Interfaces;
+﻿using Ap.Domain.Interfaces;
+using Ap.Domain.Interfaces.Education;
 using Ap.Infrastructure.Data;
+using Ap.Infrastructure.Data.DbContext;
 using Ap.Infrastructure.Repositories;
+using Ap.Infrastructure.Repositories.Education;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using System.Data;
 
 
@@ -29,44 +30,52 @@ namespace Ap.Infrastructure.Extensions
             }
 
             // Add DbContext with pooling
-            services.AddDbContextPool<EducationDbContext>(options =>
-            {
-                options.UseSqlServer(
-                    connectionString,
-                    sqlServerOptions =>
-                    {
-                        sqlServerOptions.MigrationsAssembly(
-                            typeof(EducationDbContext).Assembly.FullName);
+            //services.AddDbContextPool<ApplicationDbContext>(options =>
+//            {
+//                options.UseSqlServer(
+//                    connectionString,
+//                    sqlServerOptions =>
+//                    {
+//                        sqlServerOptions.MigrationsAssembly(
+//                            typeof(ApplicationDbContext).Assembly.FullName);
 
-                        // Enable resilience
-                        sqlServerOptions.EnableRetryOnFailure(
-                            maxRetryCount: 5,
-                            maxRetryDelay: TimeSpan.FromSeconds(30),
-                            errorNumbersToAdd: null);
+//                        // Enable resilience
+//                        sqlServerOptions.EnableRetryOnFailure(
+//                            maxRetryCount: 5,
+//                            maxRetryDelay: TimeSpan.FromSeconds(30),
+//                            errorNumbersToAdd: null);
 
-                        // Enable query splitting
-                        sqlServerOptions.UseQuerySplittingBehavior(
-                            QuerySplittingBehavior.SplitQuery);
-                    });
+//                        // Enable query splitting
+//                        sqlServerOptions.UseQuerySplittingBehavior(
+//                            QuerySplittingBehavior.SplitQuery);
+//                    });
 
-                // Enable detailed errors (development only)
-#if DEBUG
-                options.EnableSensitiveDataLogging();
-                options.EnableDetailedErrors();
-                options.LogTo(Console.WriteLine, LogLevel.Information);
-#endif
-            });
+//                // Enable detailed errors (development only)
+//#if DEBUG
+//                options.EnableSensitiveDataLogging();
+//                options.EnableDetailedErrors();
+//                options.LogTo(Console.WriteLine, LogLevel.Information);
+//#endif
+//            });
 
             // Add DbConnection for Dapper or other ADO.NET operations
-            services.AddScoped<IDbConnection>(sp =>
-            {
-                var connection = new SqlConnection(connectionString);
-                connection.Open();
-                return connection;
-            });
+            //services.AddScoped<IDbConnection>(sp =>
+            //{
+            //    var connection = new SqlConnection(connectionString);
+            //    connection.Open();
+            //    return connection;
+            //});
 
             // Add Unit of Work
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            //services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            //services.AddScoped<IProductRepository, ProductRepository>();
+            //services.AddScoped<ICategoryRepository, CategoryRepository>();
+
+            //services.AddHealthChecks()
+            //    .AddDbContextCheck<ApplicationDbContext>(
+            //        name: "database",
+            //        tags: new[] { "ready" });
 
             return services;
         }
@@ -78,7 +87,7 @@ namespace Ap.Infrastructure.Extensions
 
         //    try
         //    {
-        //        var context = services.GetRequiredService<EducationDbContext>();
+        //        var context = services.GetRequiredService<ApplicationDbContext>();
 
         //        // Apply pending migrations
         //        await context.Database.MigrateAsync();
@@ -97,7 +106,7 @@ namespace Ap.Infrastructure.Extensions
         //    return app;
         //}
 
-        //private static async Task SeedDataAsync(EducationDbContext context)
+        //private static async Task SeedDataAsync(ApplicationDbContext context)
         //{
         //    // Check if database already has data
         //    if (!context.Categories.Any())

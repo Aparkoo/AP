@@ -2,13 +2,13 @@
 using Microsoft.EntityFrameworkCore.Design;
 
 
-namespace Ap.Infrastructure.Data.Education
+namespace Ap.Infrastructure.Data.ApContext
 {
-    public class EducationDbContextFactory : IDesignTimeDbContextFactory<EducationDbContext>
+    public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
     {
-        public EducationDbContext CreateDbContext(string[] args)
+        public ApplicationDbContext CreateDbContext(string[] args)
         {
-            var optionsBuilder = new DbContextOptionsBuilder<EducationDbContext>();
+            var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
             var connectionString = ApConnection.GetConnectionString(Ap.Domain.Enum.EnumApConnection.Education2);
 
             if (string.IsNullOrEmpty(connectionString))
@@ -20,7 +20,7 @@ namespace Ap.Infrastructure.Data.Education
                 connectionString,
                 sqlOptions =>
                 {
-                    sqlOptions.MigrationsAssembly(typeof(EducationDbContext).Assembly.FullName);
+                    sqlOptions.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
                     sqlOptions.CommandTimeout(60);
                     sqlOptions.EnableRetryOnFailure(
                         maxRetryCount: 5,
@@ -28,7 +28,7 @@ namespace Ap.Infrastructure.Data.Education
                         errorNumbersToAdd: null);
                 });
 
-            return new EducationDbContext(optionsBuilder.Options);
+            return new ApplicationDbContext(optionsBuilder.Options);
         }
     }
 }

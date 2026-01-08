@@ -1,29 +1,23 @@
 ﻿using Ap.Domain.Common;
-using Ap.Domain.Entities;
-using Ap.Infrastructure.Data;
+using Ap.Domain.Entities.Education;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
-using MyProject.Infrastructure.Configurations;
-using System;
 using System.Reflection;
-using System.Threading;
 
-namespace Ap.Infrastructure.Data
+namespace Ap.Infrastructure.Data.ApContext
 {
-    public class EducationDbContext : DbContext
+    public class ApplicationDbContext : DbContext
     {
         private readonly IConfiguration _configuration;
 
-        public EducationDbContext(DbContextOptions<EducationDbContext> options)
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
         }
 
         // Constructor for design-time factory
-        public EducationDbContext(DbContextOptions<EducationDbContext> options, IConfiguration configuration)
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IConfiguration configuration)
             : base(options)
         {
             _configuration = configuration;

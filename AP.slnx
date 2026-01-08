@@ -7,5 +7,6 @@
   </Folder>
   <Folder Name="/UI/">
     <Project Path="Ap.Api/Ap.Api.csproj" Id="37d9e3c3-8505-45d1-9687-15d82f6f7195" />
+    <Project Path="Ap.Application/Ap.Application.csproj" Id="57198a7a-c0f7-4bde-abba-1b1ac337ba19" />
   </Folder>
 </Solution>

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 
-namespace Ap.Domain.Entities
+namespace Ap.Domain.Entities.Education
 {
     public partial class Product : BaseEntity
     {
