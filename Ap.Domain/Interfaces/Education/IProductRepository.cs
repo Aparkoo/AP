@@ -8,7 +8,7 @@ namespace Ap.Domain.Interfaces.Education
         // Custom product-specific methods
         Task<IReadOnlyList<Product>> GetProductsByCategoryAsync(int categoryId, CancellationToken cancellationToken = default);
         
-        Task<Product?> GetProductWithCategoryAsync(int productId, CancellationToken cancellationToken = default);
+        Task<Product?> GetProductWithCategoryAsync(long productId, CancellationToken cancellationToken = default);
 
         Task<IReadOnlyList<Product>> SearchProductsAsync(string searchTerm, CancellationToken cancellationToken = default);
 

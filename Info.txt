@@ -38,6 +38,12 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+-------------------------------------------------------------------------------------------------------
+#Add package in Application Layer
+
+-- AutoMapper
+
+<PackageReference Include="AutoMapper" Version="16.0.0" />
 
 -------------------------------------------------------------------------------------------------------    
 

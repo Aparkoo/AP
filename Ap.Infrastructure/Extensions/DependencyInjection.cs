@@ -19,7 +19,7 @@ namespace Ap.Infrastructure.Extensions
         {
             var connectionString = ApConnection.GetConnectionString(Ap.Domain.Enum.EnumApConnection.Education2);
             // Database Context with pooling
-            services.AddDbContextPool<ApplicationDbContext>(options =>
+            services.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(
                     connectionString,
@@ -46,15 +46,15 @@ namespace Ap.Infrastructure.Extensions
                 //}
             });
 
-            // Unit of Work
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-            // Generic Repository
+            services.AddScoped<IUnitOfWork, UnitOfWork>();         
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
-            // Specific Repositories
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
+
+
+         
 
             // Database Health Check
             //services.AddHealthChecks()
@@ -63,6 +63,6 @@ namespace Ap.Infrastructure.Extensions
             //        tags: new[] { "ready" });
 
             return services;
-        }
+        }      
     }
 }

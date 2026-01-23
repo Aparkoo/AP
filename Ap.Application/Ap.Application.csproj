@@ -7,11 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Service\Education\" />
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
+	<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+    
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Ap.Domain\Ap.Domain.csproj" />
+    <ProjectReference Include="..\Ap.Infrastructure\Ap.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

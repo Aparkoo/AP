@@ -22,7 +22,7 @@ namespace Ap.Infrastructure.Repositories.Education
         }
 
 
-        public async Task<Product?> GetProductWithCategoryAsync(int productId, CancellationToken cancellationToken = default)
+        public async Task<Product?> GetProductWithCategoryAsync(long productId, CancellationToken cancellationToken = default)
         {
             return await _context.Products
                 .Include(p => p.Category)

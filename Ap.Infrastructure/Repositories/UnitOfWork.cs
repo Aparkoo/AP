@@ -1,6 +1,5 @@
 ﻿using Ap.Domain.Interfaces;
 using Ap.Domain.Interfaces.Education;
-using Ap.Infrastructure.Data;
 using Ap.Infrastructure.Data.ApContext;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +9,7 @@ namespace Ap.Infrastructure.Repositories
 {
     public class UnitOfWork : IUnitOfWork
     {
+        #region ctor
         private readonly ApplicationDbContext _context;
         private readonly IServiceProvider _serviceProvider;
         private bool _disposed;
@@ -24,7 +24,8 @@ namespace Ap.Infrastructure.Repositories
         {
             _context = context ?? throw new ArgumentNullException(nameof(context));
             _serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
-        }
+        } 
+        #endregion
 
         #region Generic Repository Access
         public IGenericRepository<T> Repository<T>() where T : class

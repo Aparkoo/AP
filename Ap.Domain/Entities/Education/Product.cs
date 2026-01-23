@@ -24,6 +24,7 @@ namespace Ap.Domain.Entities.Education
         public string? ThumbnailUrl { get; set; }
 
         public bool IsActive { get; set; } = true;
+
         public bool IsFeatured { get; set; } = false;
 
         [ForeignKey("Category")]
